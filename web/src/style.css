@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/*
+ * Bauhaus, after QUIET.SIGNS: cream paper, black ink, big planes of red / blue / yellow.
+ * Square corners, 2px ink lines, hard offset shadows. Circles are the only round things. Light only.
+ */
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue",
+    "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-paper: #f2ebdd;
+  --color-ink: #111111;
+  --color-red: #d8261c;
+  --color-blue: #1f4ea3;
+  --color-yellow: #f2b90c;
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+}
+
+html {
+  color-scheme: light;
+}
+
+/* Low screens: a phone browser with its bars showing, or an unfolded iPhone Duo (about 1:1.4). */
+@custom-variant short (@media (max-height: 800px));
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  /* Ink, not blue: it has to show on the blue plane too. */
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@layer components {
+  /* One plane per screen, in the game's colour. Text on it: paper on red/blue/ink, ink on yellow. */
+  .plane-red {
+    background: var(--color-red);
+    color: var(--color-paper);
+  }
+  .plane-blue {
+    background: var(--color-blue);
+    color: var(--color-paper);
+  }
+  .plane-yellow {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+  /* Small caps label. */
+  .k {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .box {
+    background: #fff;
+    border: 2px solid var(--color-ink);
+  }
+
+  /* White face, ink line, hard shadow; pressing moves it onto its shadow. */
+  .btn,
+  .tap {
+    border: 2px solid var(--color-ink);
+    box-shadow: 4px 4px 0 var(--color-ink);
+    font-weight: 700;
+    transition: transform 60ms, box-shadow 60ms;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .btn {
+    min-height: 48px;
+    padding: 10px 24px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 18px;
+  }
+  .btn-main {
+    background: var(--color-red);
+    color: #fff;
+  }
+  /* The big round game button. */
+  .tap {
+    border-radius: 9999px;
+    /* A scroll that starts on the game button would already have counted as a tap. */
+    touch-action: none;
+    box-shadow: 8px 8px 0 var(--color-ink);
+    background: var(--color-red);
+    color: #fff;
+  }
+  .btn:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+  .tap:active:not(:disabled) {
+    transform: translate(8px, 8px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+  .btn:disabled,
+  .tap:disabled {
+    opacity: 0.4;
+  }
+
+  /* 16px or more, or iOS zooms the page on focus. */
+  .field {
+    background: #fff;
+    border: 2px solid var(--color-ink);
+    padding: 12px 16px;
+    font-size: 18px;
+    color: var(--color-ink);
+  }
+}

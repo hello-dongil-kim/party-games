@@ -1,0 +1,2 @@
+HOST_PIN=dev-pin-123
+COOKIE_SECRET=change-me-to-a-long-random-string
